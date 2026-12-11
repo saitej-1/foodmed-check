@@ -1,6 +1,6 @@
 # FoodMed Check: Explainable Drug–Food Interaction Prediction
 
-A full-stack platform that predicts whether a drug and a food compound are likely to interact, using molecular descriptors and an XGBoost classifier, and explains each prediction with SHAP. The app's interface and API use the working name **Aegis DFI**.
+A full-stack platform that predicts whether a drug and a food compound are likely to interact, using molecular descriptors and an XGBoost classifier, and explains each prediction with SHAP.
 
 > **Research and educational project.** This is not a medical device and is not medical advice.
 
