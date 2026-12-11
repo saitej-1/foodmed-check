@@ -431,7 +431,7 @@ export default function Home() {
           <div className="flex items-center gap-3 mb-1">
             <Activity className="w-8 h-8 text-brand animate-pulse" />
             <h1 className="text-3xl font-extrabold text-text-primary tracking-tight glow-text font-display">
-              AEGIS DFI
+              FOODMED CHECK
             </h1>
             <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-brand/10 border border-brand/20 text-brand">
               AI Prediction
@@ -1036,7 +1036,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="mt-12 pt-6 border-t border-panel-border text-center text-text-muted text-xs animate-fade-in-up">
-        <p>© 2026 Aegis DFI Platform. Suitable for medical research and educational use. Descriptors engineered with RDKit. Classifier models powered by XGBoost. Explainability calculated with SHAP.</p>
+        <p>© 2026 FoodMed Check. Suitable for medical research and educational use. Descriptors engineered with RDKit. Classifier models powered by XGBoost. Explainability calculated with SHAP.</p>
       </footer>
     </div>
   );
