@@ -1,69 +1,83 @@
-from fastapi import APIRouter, Depends, HTTPException, Body
-from sqlalchemy.orm import Session
-from sqlalchemy import text
-import sys
-import os
-import joblib
-import json
-import re
-import numpy as np
-import pandas as pd
+from functools import lru_cache
 from pathlib import Path
+import json
+import os
+import sys
+
+import joblib
+import pandas as pd
+from fastapi import APIRouter, Body, Depends, HTTPException
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
-from database.db_config import get_db
 from backend.config import MODELS_DIR
-from pipeline.feature_extractor import DFIFeatureExtractor, validate_smiles, get_smiles_from_pubchem
+from backend.core import interactions as core
+from database.db_config import get_db, like_pattern
+from pipeline.feature_extractor import DFIFeatureExtractor, get_smiles_from_pubchem, validate_smiles
 
 router = APIRouter(prefix="/predict", tags=["prediction"])
 
-# Hand-curated drug-food interactions with severity (the only source of real severity labels)
-_CURATED = json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "curated_interactions.json").read_text())
+MAX_NAME, MAX_SMILES = 80, 300
 
-# Common foods with a representative compound (real PubChem SMILES), so "grapefruit" resolves to a structure
-_FOODS = json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "common_foods.json").read_text())
+# Legacy class ids the first frontend used (still read by the live site until the new one ships): 0 severe, 1 safe, 2 moderate
+_CLASS = {"danger": 0, "good": 1, "moderate": 2}
+_BADGE = {"danger": "Severe Danger", "moderate": "Moderate Caution", "good": "No Known Interaction"}
 
-def common_food(name):
-    n = (name or "").lower().strip()
-    for r in _FOODS:
-        if n == r["name"].lower() or n in (a.lower() for a in r["aliases"]):
-            return r
-    return None
 
-def _same(a, b):
-    # whole-word match, so "tea" does not match "steak"
-    return a == b or re.search(rf"\b{re.escape(a)}\b", b) is not None or re.search(rf"\b{re.escape(b)}\b", a) is not None
-
-def curated_match(drug, food):
-    d, f = (drug or "").lower().strip(), (food or "").lower().strip()
-    if not d or not f:
-        return None
-    cf = common_food(f)
-    names = {f} | ({cf["name"].lower(), *[a.lower() for a in cf["aliases"]]} if cf else set())
-    for r in _CURATED:
-        if any(_same(x, d) for x in r["drugs"]) and any(_same(x, n) for x in r["food"] for n in names):
-            return r
-    return None
-
-# Helper function to check if models exist
+@lru_cache(maxsize=1)
 def get_ml_models():
-    model_path = MODELS_DIR / "xgboost_model.pkl"
-    scaler_path = MODELS_DIR / "scaler.pkl"
-    selector_path = MODELS_DIR / "feature_selector.pkl"
-    names_path = MODELS_DIR / "feature_names.json"
-    
-    if model_path.exists() and scaler_path.exists() and selector_path.exists() and names_path.exists():
-        try:
-            model = joblib.load(model_path)
-            scaler = joblib.load(scaler_path)
-            selector = joblib.load(selector_path)
-            with open(names_path, "r") as f:
-                feature_names = json.load(f)
-            return model, scaler, selector, feature_names
-        except Exception as e:
-            print(f"⚠ Error loading ML models: {e}")
-    return None
+    """Load the trained model once per process, not once per request."""
+    paths = [MODELS_DIR / n for n in ("xgboost_model.pkl", "scaler.pkl", "feature_selector.pkl", "feature_names.json")]
+    if not all(p.exists() for p in paths):
+        return None
+    try:
+        model, _scaler, selector = (joblib.load(p) for p in paths[:3])
+        return model, selector
+    except Exception as e:
+        print(f"Could not load the ML model: {e}")
+        return None
+
+
+def resolve_drug(db: Session, name: str, online: bool = True) -> tuple[str, str | None]:
+    """(display name, SMILES). online=False skips the slow PubChem lookup."""
+    row = db.execute(
+        text("SELECT name, smiles FROM drugs WHERE name ILIKE :q ESCAPE '\\' ORDER BY (lower(name) = lower(:e)) DESC, length(name) LIMIT 1"),
+        {"q": like_pattern(name), "e": name.strip()},
+    ).fetchone()
+    if row:
+        return row[0], row[1]
+    return name.strip(), get_smiles_from_pubchem(name) if online else None
+
+
+def resolve_food(db: Session, name: str, online: bool = True) -> tuple[str, str | None]:
+    common = core.entry(name, core.FOODS)
+    if common and common.get("smiles"):
+        return common["name"], common["smiles"]
+    row = db.execute(
+        text("SELECT f.name, fc.smiles FROM foods f JOIN food_compounds fc ON f.id = fc.food_id WHERE lower(f.name) = lower(:q) LIMIT 1"),
+        {"q": name.strip()},
+    ).fetchone()
+    if row:
+        return row[0], row[1]
+    return name.strip(), get_smiles_from_pubchem(name) if online else None
+
+
+def discussed_probability(drug_smiles: str, food_smiles: str) -> float | None:
+    """Model's probability that this pair is discussed together in the literature (not a severity)."""
+    models = get_ml_models()
+    if not models or not validate_smiles(drug_smiles) or not validate_smiles(food_smiles):
+        return None
+    model, selector = models
+    try:
+        extractor = DFIFeatureExtractor(use_3d=False, fp_bits=1024)
+        row = pd.DataFrame([extractor.extract_pair_vector(drug_smiles, food_smiles)], columns=extractor.feature_names)
+        return float(model.predict_proba(selector.transform(row))[0][1])
+    except Exception as e:
+        print(f"ML prediction failed: {e}")
+        return None
+
 
 @router.post("")
 def predict_interaction(
@@ -71,197 +85,61 @@ def predict_interaction(
     food_name: str = Body(None),
     drug_smiles: str = Body(None),
     food_smiles: str = Body(None),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ):
-    """
-    Predict Drug-Food Interaction.
-    Accepts drug/food names (looks up in DB) or raw SMILES strings.
-    """
-    # 1. Resolve Drug SMILES
-    resolved_drug_name = drug_name or "Unknown Drug"
-    resolved_drug_smiles = drug_smiles
-    
-    if not resolved_drug_smiles and drug_name:
-        # DB lookup with wildcards
-        query = f"%{drug_name}%"
-        res = db.execute(
-            text("SELECT smiles, name FROM drugs WHERE name ILIKE :q ORDER BY (lower(name) = lower(:e)) DESC, length(name) LIMIT 1"),
-            {"q": query, "e": drug_name.strip()}
-        ).fetchone()
-        if res:
-            resolved_drug_smiles = res[0]
-            resolved_drug_name = res[1]
-        else:
-            # PubChem query fallback
-            resolved_drug_smiles = get_smiles_from_pubchem(drug_name)
-            
-    # 2. Resolve Food SMILES
-    resolved_food_name = food_name or "Unknown Food"
-    resolved_food_smiles = food_smiles
-    
-    if not resolved_food_smiles and food_name:
-        cf = common_food(food_name)
-        if cf and cf["smiles"]:
-            resolved_food_smiles = cf["smiles"]
-            resolved_food_name = cf["name"]
-        else:
-            res = db.execute(
-                text("SELECT fc.smiles, f.name FROM foods f JOIN food_compounds fc ON f.id = fc.food_id "
-                     "WHERE lower(f.name) = lower(:q) LIMIT 1"),
-                {"q": food_name.strip()}
-            ).fetchone()
-            if res:
-                resolved_food_smiles, resolved_food_name = res[0], res[1]
-            else:
-                resolved_food_smiles = get_smiles_from_pubchem(food_name)
+    """Documented interaction if there is one, otherwise a hint from the trained model."""
+    if not (drug_name or drug_smiles) or not (food_name or food_smiles):
+        raise HTTPException(status_code=400, detail="Give a medicine and a food.")
+    # Names go to the database and PubChem, SMILES go to RDKit: cap both so one request stays cheap
+    if any(len(v or "") > MAX_NAME for v in (drug_name, food_name)) or any(len(v or "") > MAX_SMILES for v in (drug_smiles, food_smiles)):
+        raise HTTPException(status_code=422, detail="Input is too long.")
+    shown_drug, shown_food = drug_name or "Unknown medicine", food_name or "Unknown food"
+    record = core.find(drug_name, food_name) if drug_name and food_name else None
+    answer = core.describe(record)
 
-    hit = curated_match(drug_name, food_name)
-    if hit:
-        sev = 0 if hit["severity"] == "HIGH" else 2
-        probs = {"Negative DFI": 0.0, "Positive DFI": 0.0, "Non-significant DFI": 0.0}
-        probs[["Negative DFI", "Positive DFI", "Non-significant DFI"][sev]] = 1.0
-        meta = {0: ("severe", "Negative DFI", "Severe Danger 🔴"), 2: ("moderate", "Non-significant DFI", "Moderate Caution 🟡")}[sev]
-        return {
-            "drug": {"name": resolved_drug_name, "smiles": resolved_drug_smiles},
-            "food": {"name": resolved_food_name, "smiles": resolved_food_smiles},
-            "prediction": {"class_id": sev, "label": meta[1], "severity": meta[0], "badge": meta[2], "confidence": 1.0,
-                           "probabilities": probs, "mode": "Curated interaction database"},
-            "clinical": {"mechanism": hit["mechanism"], "recommendation": "; ".join(hit["recommendations"]), "effects": hit["effects"], "recommendations": hit["recommendations"]},
-        }
+    d_smiles, f_smiles = drug_smiles, food_smiles
+    model = None
+    if record is None:  # a documented pair needs no structure and no model
+        if not d_smiles and drug_name:
+            shown_drug, d_smiles = resolve_drug(db, drug_name)
+        if not f_smiles and food_name:
+            shown_food, f_smiles = resolve_food(db, food_name)
+        if not d_smiles or not f_smiles:
+            missing = shown_food if not f_smiles else shown_drug
+            raise HTTPException(status_code=400, detail=f"We could not find a chemical structure for {missing}. Try a more common name or the main ingredient.")
+        p = discussed_probability(d_smiles, f_smiles)
+        if p is not None:
+            model = {"discussed": p >= 0.5, "probability": round(p, 3), "accuracy": 0.64}
+            answer["summary"] += (" A research-trained model rates this pair as "
+                                  + ("often discussed together in studies, so it is worth asking a pharmacist." if model["discussed"] else "rarely discussed together in studies.")
+                                  + " It is right about 64% of the time, so treat it as a hint only.")
 
-    if not resolved_drug_smiles or not resolved_food_smiles:
-        raise HTTPException(
-            status_code=400, 
-            detail=("We could not find a chemical structure for "
-                    + (resolved_food_name if not resolved_food_smiles else resolved_drug_name)
-                    + ". Try a more common name or the main ingredient.")
-        )
-
-    # Validate chemical correctness
-    if not validate_smiles(resolved_drug_smiles) or not validate_smiles(resolved_food_smiles):
-        raise HTTPException(status_code=400, detail="Invalid chemical structure (SMILES) provided.")
-
-    # 3. Check for direct DB interaction mapping (true labels)
-    db_interaction = None
-    if drug_name and food_name:
-        res = db.execute(
-            text("SELECT dl.severity, dl.mechanism, dl.recommendation "
-                 "FROM dfi_labels dl "
-                 "JOIN drugs d ON dl.drug_id = d.id "
-                 "JOIN foods f ON dl.food_id = f.id "
-                 "WHERE d.name ILIKE :dname AND f.name ILIKE :fname"),
-            {"dname": resolved_drug_name, "fname": resolved_food_name}
-        ).fetchone()
-        if res:
-            db_interaction = {
-                "severity": res[0],
-                "mechanism": res[1],
-                "recommendation": res[2]
-            }
-
-    # 4. Prediction Execution
-    ml_models = get_ml_models()
-    
-    if ml_models:
-        # ML Mode
+    level = answer["level"]
+    class_id = _CLASS[level] if record else (2 if model and model["discussed"] else 1)
+    # The public demo is open to anyone, so it must not write a row for every request
+    if record is None and os.getenv("PUBLIC_DEMO") != "1":
         try:
-            model, scaler, selector, feature_names = ml_models
-            
-            # Extract features
-            extractor = DFIFeatureExtractor(use_3d=False, fp_bits=1024)
-            raw_vector = extractor.extract_pair_vector(resolved_drug_smiles, resolved_food_smiles)
-            
-            # Reconstruct as DataFrame to align names
-            raw_df = pd.DataFrame([raw_vector], columns=extractor.feature_names)
-            
-            # Transform
-            selected_features = selector.transform(raw_df)
-            
-            # Predict
-            probabilities = model.predict_proba(selected_features)[0]
-            # The model is binary: 0 = never co-mentioned in the literature, 1 = co-mentioned
-            # (text-mined, no severity). Map onto the UI's classes: safe=1, moderate=2.
-            pred_class = 2 if probabilities[1] >= 0.5 else 1
-            confidence = float(max(probabilities))
-            prob_map = {
-                "Negative DFI": 0.0,
-                "Positive DFI": float(probabilities[0]),
-                "Non-significant DFI": float(probabilities[1])
-            }
-            mode = "Machine Learning (XGBoost)"
+            db.execute(
+                text("INSERT INTO prediction_history (drug_name, food_name, smiles_drug, smiles_food, predicted_class, confidence, probabilities) "
+                     "VALUES (:dn, :fn, :sd, :sf, :pc, :conf, :probs)"),
+                {"dn": shown_drug, "fn": shown_food, "sd": d_smiles, "sf": f_smiles, "pc": class_id,
+                 "conf": (model or {}).get("probability", 0.0), "probs": json.dumps(model or {})},
+            )
+            db.commit()
         except Exception as e:
-            print(f"⚠ ML Prediction failed: {e}. Falling back to Rule-based.")
-            ml_models = None
-
-    if not ml_models:
-        # Fallback Heuristics Mode (database exact label lookup or logic check)
-        mode = "Rule-based Matcher"
-        if db_interaction:
-            # Map database labels
-            sev = db_interaction["severity"]
-            if sev == "severe":
-                pred_class = 0
-                prob_map = {"Negative DFI": 0.95, "Positive DFI": 0.02, "Non-significant DFI": 0.03}
-            elif sev == "moderate":
-                pred_class = 2
-                prob_map = {"Negative DFI": 0.05, "Positive DFI": 0.15, "Non-significant DFI": 0.80}
-            else:
-                pred_class = 1
-                prob_map = {"Negative DFI": 0.01, "Positive DFI": 0.98, "Non-significant DFI": 0.01}
-        else:
-            # Fully safe default
-            pred_class = 1
-            prob_map = {"Negative DFI": 0.05, "Positive DFI": 0.90, "Non-significant DFI": 0.05}
-        
-        confidence = prob_map[list(prob_map.keys())[pred_class]]
-
-    # 5. Map class back to metadata
-    classes_meta = {
-        0: {"severity": "severe", "label": "Negative DFI", "badge": "Severe Danger 🔴"},
-        1: {"severity": "safe", "label": "Positive DFI", "badge": "No Known Interaction 🟢"},
-        2: {"severity": "moderate", "label": "Non-significant DFI", "badge": "Moderate Caution 🟡"}
-    }
-    
-    meta = classes_meta[pred_class]
-    
-    # 6. Retrieve recommendations
-    mechanism = db_interaction["mechanism"] if db_interaction else "No curated interaction on file. The model only estimates whether this pair is discussed together in the literature (about 64% accurate); it is not evidence that the pair is safe."
-    recommendation = db_interaction["recommendation"] if db_interaction else "Not medical advice. Ask a pharmacist or doctor before combining a medicine with a food or supplement."
-    
-    # 7. Record in history
-    try:
-        db.execute(
-            text("INSERT INTO prediction_history (drug_name, food_name, smiles_drug, smiles_food, predicted_class, confidence, probabilities) "
-                 "VALUES (:dn, :fn, :sd, :sf, :pc, :conf, :probs)"),
-            {
-                "dn": resolved_drug_name,
-                "fn": resolved_food_name,
-                "sd": resolved_drug_smiles,
-                "sf": resolved_food_smiles,
-                "pc": pred_class,
-                "conf": confidence,
-                "probs": json.dumps(prob_map)
-            }
-        )
-        db.commit()
-    except Exception as e:
-        print(f"⚠ Failed to save prediction to history: {e}")
-        db.rollback()
+            print(f"Could not save prediction history: {e}")
+            db.rollback()
 
     return {
-        "drug": {"name": resolved_drug_name, "smiles": resolved_drug_smiles},
-        "food": {"name": resolved_food_name, "smiles": resolved_food_smiles},
-        "prediction": {
-            "class_id": pred_class,
-            "label": meta["label"],
-            "severity": meta["severity"],
-            "badge": meta["badge"],
-            "confidence": confidence,
-            "probabilities": prob_map,
-            "mode": mode
-        },
-        "clinical": {
-            "mechanism": mechanism,
-            "recommendation": recommendation
-        }
+        "level": level,
+        **answer,
+        "drug": {"name": shown_drug, "smiles": d_smiles},
+        "food": {"name": shown_food, "smiles": f_smiles},
+        "model": model,
+        # Older clients read these fields
+        "prediction": {"class_id": class_id, "label": answer["label"], "severity": level, "badge": _BADGE[level],
+                       "confidence": 1.0 if record else (model or {}).get("probability", 0.0),
+                       "mode": "Curated interaction database" if record else "Machine Learning (XGBoost)"},
+        "clinical": {"mechanism": answer["mechanism"] or "", "recommendation": "; ".join(answer["what_to_do"]),
+                     "effects": answer["what_happens"], "recommendations": answer["what_to_do"]},
     }

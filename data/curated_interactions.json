@@ -48,7 +48,7 @@
    "Unstable INR readings"
   ],
   "recommendations": [
-   "Maintain consistent vitamin K intake — don't fluctuate drastically",
+   "Maintain consistent vitamin K intake, don't fluctuate drastically",
    "Do not eliminate green vegetables entirely; keep portions consistent",
    "Inform your doctor about your typical diet so they can adjust dosing"
   ]
@@ -65,7 +65,7 @@
   ],
   "severity": "MODERATE",
   "interaction": "Cranberries may potentiate warfarin's effect, increasing bleeding risk.",
-  "mechanism": "Cranberry flavonoids may inhibit CYP2C9—an enzyme involved in warfarin metabolism.",
+  "mechanism": "Cranberry flavonoids may inhibit CYP2C9, an enzyme involved in warfarin metabolism.",
   "effects": [
    "Elevated INR",
    "Increased bleeding tendency"
@@ -239,7 +239,7 @@
    "tyramine-rich foods"
   ],
   "severity": "HIGH",
-  "interaction": "Tyramine-rich aged cheeses with MAOIs can trigger a hypertensive crisis — a medical emergency.",
+  "interaction": "Tyramine-rich aged cheeses with MAOIs can trigger a hypertensive crisis, a medical emergency.",
   "mechanism": "MAOIs block tyramine breakdown. Accumulated tyramine causes massive norepinephrine release, leading to dangerous blood pressure spikes.",
   "effects": [
    "Hypertensive crisis",
@@ -884,6 +884,786 @@
    "Separate high-fiber meals from digoxin by at least 2 hours",
    "Maintain consistent fiber intake",
    "Monitor digoxin levels if making dietary changes"
+  ]
+ },
+ {
+  "drugs": [
+   "cyclosporine",
+   "ciclosporin",
+   "sandimmune",
+   "neoral"
+  ],
+  "food": [
+   "grapefruit",
+   "grapefruit juice"
+  ],
+  "severity": "HIGH",
+  "interaction": "Grapefruit can raise cyclosporine levels sharply, increasing the risk of kidney damage and other toxic effects.",
+  "mechanism": "Grapefruit blocks CYP3A4 and P-glycoprotein in the gut, so much more of the drug is absorbed.",
+  "effects": [
+   "Higher drug levels than intended",
+   "Kidney damage",
+   "Tremor and high blood pressure"
+  ],
+  "recommendations": [
+   "Avoid grapefruit and grapefruit juice completely",
+   "Take the medicine the same way every day",
+   "Tell your transplant team before changing your diet"
+  ]
+ },
+ {
+  "drugs": [
+   "sildenafil",
+   "viagra",
+   "tadalafil",
+   "cialis"
+  ],
+  "food": [
+   "grapefruit",
+   "grapefruit juice"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Grapefruit juice can make sildenafil and tadalafil stronger than expected.",
+  "mechanism": "Grapefruit blocks CYP3A4 in the gut, which slows the breakdown of the drug.",
+  "effects": [
+   "Stronger effect than expected",
+   "Headache, flushing and dizziness",
+   "Low blood pressure"
+  ],
+  "recommendations": [
+   "Avoid large amounts of grapefruit juice",
+   "Stand up slowly if you feel dizzy",
+   "Ask your pharmacist if you drink grapefruit juice often"
+  ]
+ },
+ {
+  "drugs": [
+   "buspirone",
+   "buspar"
+  ],
+  "food": [
+   "grapefruit",
+   "grapefruit juice"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Grapefruit juice can raise buspirone levels several times over.",
+  "mechanism": "Grapefruit blocks CYP3A4, the enzyme that breaks buspirone down.",
+  "effects": [
+   "Drowsiness and dizziness",
+   "Nausea",
+   "Headache"
+  ],
+  "recommendations": [
+   "Avoid grapefruit juice while taking buspirone",
+   "Report unusual sleepiness to your prescriber",
+   "Do not change your dose yourself"
+  ]
+ },
+ {
+  "drugs": [
+   "carbamazepine",
+   "tegretol"
+  ],
+  "food": [
+   "grapefruit",
+   "grapefruit juice"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Grapefruit juice can raise carbamazepine levels and cause side effects.",
+  "mechanism": "Grapefruit blocks CYP3A4, which clears carbamazepine from the body.",
+  "effects": [
+   "Dizziness and drowsiness",
+   "Blurred or double vision",
+   "Unsteady walking"
+  ],
+  "recommendations": [
+   "Avoid grapefruit juice",
+   "Report dizziness or double vision to your doctor",
+   "Keep your blood level checks on schedule"
+  ]
+ },
+ {
+  "drugs": [
+   "amiodarone",
+   "cordarone",
+   "pacerone"
+  ],
+  "food": [
+   "grapefruit",
+   "grapefruit juice"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Grapefruit juice can raise amiodarone levels and increase the risk of heart rhythm problems.",
+  "mechanism": "Grapefruit blocks CYP3A4, which helps clear amiodarone.",
+  "effects": [
+   "Higher drug levels",
+   "Slow or irregular heartbeat",
+   "More side effects"
+  ],
+  "recommendations": [
+   "Avoid grapefruit juice",
+   "Report fainting or a very slow pulse",
+   "Ask your cardiologist before any diet change"
+  ]
+ },
+ {
+  "drugs": [
+   "fexofenadine",
+   "allegra"
+  ],
+  "food": [
+   "grapefruit juice",
+   "orange juice",
+   "apple juice",
+   "fruit juice"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Fruit juice can cut how much fexofenadine your body absorbs, so it may work less well.",
+  "mechanism": "Juice compounds block OATP transporters in the gut that carry the drug into the blood.",
+  "effects": [
+   "Weaker allergy relief",
+   "Symptoms return sooner"
+  ],
+  "recommendations": [
+   "Take it with plain water, not juice",
+   "Keep fruit juice away from the dose",
+   "Ask your pharmacist if relief seems weak"
+  ]
+ },
+ {
+  "drugs": [
+   "levodopa",
+   "carbidopa",
+   "sinemet",
+   "carbidopa levodopa"
+  ],
+  "food": [
+   "high protein",
+   "protein",
+   "meat",
+   "eggs",
+   "cheese",
+   "fish"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Protein-rich meals can stop levodopa from working as well.",
+  "mechanism": "Amino acids from protein compete with levodopa for absorption and for transport into the brain.",
+  "effects": [
+   "Medicine works less well",
+   "Tremor and stiffness return sooner",
+   "More 'off' periods"
+  ],
+  "recommendations": [
+   "Ask whether to take it 30 to 60 minutes before meals",
+   "Spread protein evenly through the day",
+   "Do not cut protein out without medical advice"
+  ]
+ },
+ {
+  "drugs": [
+   "alendronate",
+   "fosamax",
+   "risedronate",
+   "actonel",
+   "ibandronate",
+   "boniva"
+  ],
+  "food": [
+   "coffee",
+   "milk",
+   "calcium",
+   "orange juice",
+   "dairy"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Coffee, juice, milk and calcium can block most of the tablet from being absorbed.",
+  "mechanism": "Calcium and other minerals bind the drug in the gut, and food lowers absorption.",
+  "effects": [
+   "Very little medicine absorbed",
+   "Less bone protection"
+  ],
+  "recommendations": [
+   "Take it first thing in the morning with a full glass of plain water",
+   "Wait at least 30 minutes before food, coffee or calcium",
+   "Stay upright for 30 minutes after the tablet"
+  ]
+ },
+ {
+  "drugs": [
+   "tetracycline",
+   "doxycycline",
+   "minocycline"
+  ],
+  "food": [
+   "iron",
+   "iron supplements",
+   "calcium",
+   "calcium supplements",
+   "antacids",
+   "magnesium",
+   "zinc"
+  ],
+  "severity": "HIGH",
+  "interaction": "Mineral supplements and antacids can stop tetracycline antibiotics from being absorbed.",
+  "mechanism": "Iron, calcium, magnesium and zinc bind the antibiotic in the gut, forming a complex the body cannot absorb.",
+  "effects": [
+   "Antibiotic may not clear the infection",
+   "Infection can return or worsen"
+  ],
+  "recommendations": [
+   "Take the antibiotic 2 hours before or 4 hours after supplements and antacids",
+   "Do not skip the antibiotic to avoid the clash",
+   "Ask your pharmacist to plan the timing"
+  ]
+ },
+ {
+  "drugs": [
+   "ciprofloxacin",
+   "cipro",
+   "levofloxacin",
+   "levaquin",
+   "moxifloxacin"
+  ],
+  "food": [
+   "calcium",
+   "calcium supplements",
+   "iron",
+   "iron supplements",
+   "antacids",
+   "magnesium",
+   "zinc"
+  ],
+  "severity": "HIGH",
+  "interaction": "Calcium, iron, zinc and antacids can reduce fluoroquinolone absorption by half or more.",
+  "mechanism": "Metal ions bind the antibiotic in the gut and prevent it from being absorbed.",
+  "effects": [
+   "Antibiotic works poorly",
+   "Infection may not clear"
+  ],
+  "recommendations": [
+   "Take the antibiotic 2 hours before or 6 hours after these products",
+   "Do not stop the antibiotic early",
+   "Ask your pharmacist to plan the timing"
+  ]
+ },
+ {
+  "drugs": [
+   "warfarin",
+   "coumadin",
+   "jantoven"
+  ],
+  "food": [
+   "vitamin k",
+   "vitamin k supplement",
+   "phylloquinone"
+  ],
+  "severity": "HIGH",
+  "interaction": "Vitamin K works directly against warfarin and can make it stop working.",
+  "mechanism": "Warfarin blocks the recycling of vitamin K that clotting factors need. Extra vitamin K restores them.",
+  "effects": [
+   "Blood clots form more easily",
+   "INR drops below target",
+   "Higher stroke or clot risk"
+  ],
+  "recommendations": [
+   "Keep vitamin K intake steady, not zero",
+   "Tell your clinic before starting a multivitamin or supplement",
+   "Get your INR checked after any diet change"
+  ]
+ },
+ {
+  "drugs": [
+   "warfarin",
+   "coumadin",
+   "jantoven"
+  ],
+  "food": [
+   "green tea",
+   "matcha"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Large amounts of green tea can lower warfarin's effect.",
+  "mechanism": "Green tea contains vitamin K, which opposes warfarin.",
+  "effects": [
+   "INR may drop",
+   "Less protection against clots"
+  ],
+  "recommendations": [
+   "Keep your green tea intake steady",
+   "Tell your clinic if you drink several cups a day",
+   "Do not start or stop it suddenly"
+  ]
+ },
+ {
+  "drugs": [
+   "warfarin",
+   "coumadin",
+   "jantoven"
+  ],
+  "food": [
+   "garlic",
+   "ginger",
+   "ginkgo",
+   "ginkgo biloba",
+   "turmeric"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Large amounts of these can thin the blood a little and add to warfarin's effect.",
+  "mechanism": "They slow platelet clumping, which adds to warfarin's blood-thinning action.",
+  "effects": [
+   "Easier bruising",
+   "Nosebleeds or bleeding gums",
+   "Higher bleeding risk"
+  ],
+  "recommendations": [
+   "Normal amounts in cooking are usually fine",
+   "Ask before taking them as pills or supplements",
+   "Report unusual bruising or bleeding quickly"
+  ]
+ },
+ {
+  "drugs": [
+   "warfarin",
+   "coumadin",
+   "jantoven"
+  ],
+  "food": [
+   "st john's wort",
+   "st. john's wort",
+   "hypericum"
+  ],
+  "severity": "HIGH",
+  "interaction": "St John's wort can make warfarin much weaker.",
+  "mechanism": "It switches on liver enzymes that break warfarin down faster.",
+  "effects": [
+   "INR drops",
+   "Blood clots form more easily"
+  ],
+  "recommendations": [
+   "Do not start or stop it without telling your clinic",
+   "Get your INR checked if you change it",
+   "Ask your doctor about safer options for low mood"
+  ]
+ },
+ {
+  "drugs": [
+   "theophylline",
+   "theo-24",
+   "uniphyl"
+  ],
+  "food": [
+   "coffee",
+   "caffeine",
+   "tea",
+   "espresso",
+   "cola"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Caffeine can raise theophylline levels and add to its side effects.",
+  "mechanism": "Both are processed by the same liver enzyme, so caffeine slows theophylline's clearance.",
+  "effects": [
+   "Jitters and a racing heart",
+   "Nausea",
+   "Trouble sleeping"
+  ],
+  "recommendations": [
+   "Limit coffee, cola and strong tea",
+   "Keep your caffeine intake steady",
+   "Report a pounding heartbeat or tremor"
+  ]
+ },
+ {
+  "drugs": [
+   "isoniazid",
+   "inh"
+  ],
+  "food": [
+   "aged cheese",
+   "cheese",
+   "red wine",
+   "soy sauce",
+   "sauerkraut"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Isoniazid can react with tyramine-rich foods, causing flushing and a pounding heartbeat.",
+  "mechanism": "Isoniazid weakly blocks MAO, the enzyme that clears tyramine.",
+  "effects": [
+   "Flushing and sweating",
+   "Pounding heartbeat",
+   "Headache"
+  ],
+  "recommendations": [
+   "Avoid aged cheese and other long-aged or fermented foods",
+   "Choose fresh foods",
+   "Get help if you have a severe headache or chest pain"
+  ]
+ },
+ {
+  "drugs": [
+   "lithium",
+   "lithobid",
+   "eskalith"
+  ],
+  "food": [
+   "salt",
+   "sodium"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Sudden changes in how much salt you eat change your lithium level.",
+  "mechanism": "Less sodium makes the kidneys hold on to lithium, raising its level. More sodium flushes it out.",
+  "effects": [
+   "Lithium toxicity if salt drops",
+   "Tremor, nausea and confusion",
+   "Mood symptoms if salt jumps"
+  ],
+  "recommendations": [
+   "Keep your salt intake steady",
+   "Drink enough water",
+   "Get lithium blood levels checked after diet changes"
+  ]
+ },
+ {
+  "drugs": [
+   "lisinopril",
+   "enalapril",
+   "ramipril",
+   "captopril",
+   "benazepril",
+   "losartan",
+   "spironolactone",
+   "aldactone",
+   "eplerenone"
+  ],
+  "food": [
+   "salt substitute",
+   "lite salt",
+   "potassium chloride",
+   "potassium"
+  ],
+  "severity": "HIGH",
+  "interaction": "Salt substitutes are made of potassium and can push potassium to dangerous levels with these medicines.",
+  "mechanism": "These medicines make the kidneys hold on to potassium, and a salt substitute adds a lot more.",
+  "effects": [
+   "High blood potassium",
+   "Muscle weakness",
+   "Dangerous heart rhythm"
+  ],
+  "recommendations": [
+   "Do not use salt substitutes unless your doctor agrees",
+   "Check labels for potassium chloride",
+   "Get potassium checked with blood tests"
+  ]
+ },
+ {
+  "drugs": [
+   "methotrexate",
+   "trexall",
+   "otrexup"
+  ],
+  "food": [
+   "alcohol",
+   "beer",
+   "wine"
+  ],
+  "severity": "HIGH",
+  "interaction": "Alcohol adds to methotrexate's strain on the liver.",
+  "mechanism": "Both are processed by the liver and both can injure it.",
+  "effects": [
+   "Liver damage",
+   "Higher risk of drug toxicity"
+  ],
+  "recommendations": [
+   "Avoid alcohol or keep it to what your doctor allows",
+   "Report yellow skin or dark urine",
+   "Keep your blood tests on schedule"
+  ]
+ },
+ {
+  "drugs": [
+   "alprazolam",
+   "xanax",
+   "diazepam",
+   "valium",
+   "lorazepam",
+   "ativan",
+   "clonazepam",
+   "klonopin"
+  ],
+  "food": [
+   "alcohol",
+   "beer",
+   "wine"
+  ],
+  "severity": "HIGH",
+  "interaction": "Alcohol and benzodiazepines together can slow breathing dangerously.",
+  "mechanism": "Both depress the central nervous system, and their effects add up.",
+  "effects": [
+   "Heavy sedation",
+   "Slowed breathing",
+   "Memory loss and falls"
+  ],
+  "recommendations": [
+   "Do not drink alcohol with these medicines",
+   "Never drive after combining them",
+   "Seek emergency help if breathing is slow or the person cannot be woken"
+  ]
+ },
+ {
+  "drugs": [
+   "oxycodone",
+   "morphine",
+   "codeine",
+   "tramadol",
+   "hydrocodone",
+   "fentanyl"
+  ],
+  "food": [
+   "alcohol",
+   "beer",
+   "wine"
+  ],
+  "severity": "HIGH",
+  "interaction": "Alcohol with opioid painkillers can cause fatal breathing problems.",
+  "mechanism": "Both depress the brain's control of breathing, and the effects multiply.",
+  "effects": [
+   "Extreme drowsiness",
+   "Slowed or stopped breathing",
+   "Overdose"
+  ],
+  "recommendations": [
+   "Do not drink alcohol with opioids",
+   "Never drive after combining them",
+   "Call emergency services if breathing is slow or the person will not wake"
+  ]
+ },
+ {
+  "drugs": [
+   "prednisone",
+   "prednisolone",
+   "hydrocortisone",
+   "dexamethasone"
+  ],
+  "food": [
+   "licorice",
+   "black licorice"
+  ],
+  "severity": "MODERATE",
+  "interaction": "Licorice can make steroid medicines act for longer and drain potassium.",
+  "mechanism": "Glycyrrhizin in licorice blocks the enzyme that inactivates cortisol, so steroid effects build up.",
+  "effects": [
+   "Low potassium",
+   "Fluid retention and swelling",
+   "Raised blood pressure"
+  ],
+  "recommendations": [
+   "Avoid black licorice and licorice tea",
+   "Report swelling or muscle cramps",
+   "Ask your doctor about potassium checks"
+  ]
+ },
+ {
+  "drugs": [
+   "levothyroxine",
+   "synthroid",
+   "levoxyl"
+  ],
+  "food": [
+   "high fiber",
+   "bran",
+   "fiber",
+   "psyllium",
+   "walnuts"
+  ],
+  "severity": "MODERATE",
+  "interaction": "High-fibre foods and walnuts can reduce how much levothyroxine you absorb.",
+  "mechanism": "Fibre binds the hormone in the gut and carries it out of the body.",
+  "effects": [
+   "Thyroid levels drift low",
+   "Tiredness and weight gain return"
+  ],
+  "recommendations": [
+   "Take it on an empty stomach, 30 to 60 minutes before breakfast",
+   "Space high-fibre foods a few hours from the dose",
+   "Keep your fibre intake steady and recheck thyroid tests after changes"
+  ]
+ },
+ {
+  "drugs": [
+   "nitrofurantoin",
+   "macrobid",
+   "macrodantin"
+  ],
+  "food": [
+   "food",
+   "a meal",
+   "milk",
+   "yogurt",
+   "dairy"
+  ],
+  "severity": "GOOD",
+  "interaction": "Taking nitrofurantoin with food or milk helps your body absorb it and eases nausea.",
+  "mechanism": "Food slows the stomach so the drug dissolves and absorbs more steadily.",
+  "effects": [
+   "Better absorption",
+   "Less nausea and stomach upset"
+  ],
+  "recommendations": [
+   "Take it with a meal or a glass of milk",
+   "Finish the full course",
+   "Drink plenty of fluids"
+  ]
+ },
+ {
+  "drugs": [
+   "ibuprofen",
+   "advil",
+   "motrin",
+   "naproxen",
+   "aleve",
+   "aspirin"
+  ],
+  "food": [
+   "food",
+   "a meal",
+   "milk",
+   "yogurt"
+  ],
+  "severity": "GOOD",
+  "interaction": "Taking these painkillers with food or milk usually eases stomach upset.",
+  "mechanism": "Food buffers the stomach lining from the irritation these medicines can cause.",
+  "effects": [
+   "Less stomach irritation",
+   "Fewer heartburn symptoms"
+  ],
+  "recommendations": [
+   "Take with a meal or a glass of milk",
+   "Use the lowest dose that works",
+   "Stop and call a doctor if you see black stools or vomit blood"
+  ]
+ },
+ {
+  "drugs": [
+   "metformin",
+   "glucophage",
+   "fortamet"
+  ],
+  "food": [
+   "food",
+   "a meal",
+   "oats",
+   "rice"
+  ],
+  "severity": "GOOD",
+  "interaction": "Taking metformin with meals reduces nausea and diarrhoea.",
+  "mechanism": "Food slows absorption, which makes the dose gentler on the gut.",
+  "effects": [
+   "Less nausea and diarrhoea",
+   "Better tolerance"
+  ],
+  "recommendations": [
+   "Take with your largest meals",
+   "Start low and increase slowly as advised",
+   "Do not crush extended-release tablets"
+  ]
+ },
+ {
+  "drugs": [
+   "iron",
+   "ferrous sulfate",
+   "ferrous fumarate",
+   "iron supplements"
+  ],
+  "food": [
+   "vitamin c",
+   "orange juice",
+   "orange",
+   "lemon"
+  ],
+  "severity": "GOOD",
+  "interaction": "Vitamin C helps your body absorb iron.",
+  "mechanism": "Vitamin C keeps iron in a form the gut can absorb.",
+  "effects": [
+   "Better iron absorption",
+   "Faster recovery of iron levels"
+  ],
+  "recommendations": [
+   "Take iron with a glass of orange juice or a vitamin C source",
+   "Keep tea, coffee and dairy away from the dose",
+   "Expect dark stools, which is normal"
+  ]
+ },
+ {
+  "drugs": [
+   "vitamin d",
+   "cholecalciferol",
+   "vitamin d3"
+  ],
+  "food": [
+   "avocado",
+   "olive oil",
+   "egg",
+   "walnuts",
+   "almonds",
+   "a meal",
+   "food"
+  ],
+  "severity": "GOOD",
+  "interaction": "Vitamin D is absorbed better with a meal that contains fat.",
+  "mechanism": "Vitamin D is fat-soluble, so dietary fat helps carry it into the blood.",
+  "effects": [
+   "Better absorption",
+   "Higher vitamin D levels from the same dose"
+  ],
+  "recommendations": [
+   "Take it with your largest meal",
+   "Include a source of healthy fat",
+   "Do not exceed the dose your doctor advises"
+  ]
+ },
+ {
+  "drugs": [
+   "amoxicillin",
+   "amoxil"
+  ],
+  "food": [
+   "food",
+   "a meal",
+   "milk"
+  ],
+  "severity": "GOOD",
+  "interaction": "Amoxicillin can be taken with or without food, and food eases stomach upset.",
+  "mechanism": "Absorption is not much affected by food, which makes a meal a safe way to reduce nausea.",
+  "effects": [
+   "Less nausea",
+   "Same antibiotic effect"
+  ],
+  "recommendations": [
+   "Take with food if it upsets your stomach",
+   "Finish the whole course",
+   "Space doses evenly through the day"
+  ]
+ },
+ {
+  "drugs": [
+   "prednisone",
+   "prednisolone"
+  ],
+  "food": [
+   "food",
+   "a meal",
+   "milk"
+  ],
+  "severity": "GOOD",
+  "interaction": "Taking steroid tablets with food protects your stomach.",
+  "mechanism": "Food buffers the stomach lining from the irritation steroids can cause.",
+  "effects": [
+   "Less stomach irritation",
+   "Less heartburn"
+  ],
+  "recommendations": [
+   "Take with breakfast",
+   "Take it in the morning to reduce sleep problems",
+   "Do not stop suddenly without advice"
   ]
  }
 ]

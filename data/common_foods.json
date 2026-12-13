@@ -6,7 +6,8 @@
    "pomelo"
   ],
   "compound": "naringenin",
-  "smiles": "C1[C@H](OC2=CC(=CC(=C2C1=O)O)O)C3=CC=C(C=C3)O"
+  "smiles": "C1[C@H](OC2=CC(=CC(=C2C1=O)O)O)C3=CC=C(C=C3)O",
+  "group": "Fruit"
  },
  {
   "name": "Orange",
@@ -16,7 +17,8 @@
    "citrus"
   ],
   "compound": "hesperidin",
-  "smiles": "C[C@H]1[C@@H]([C@H]([C@H]([C@@H](O1)OC[C@@H]2[C@H]([C@@H]([C@H]([C@@H](O2)OC3=CC(=C4C(=O)C[C@H](OC4=C3)C5=CC(=C(C=C5)OC)O)O)O)O)O)O)O)O"
+  "smiles": "C[C@H]1[C@@H]([C@H]([C@H]([C@@H](O1)OC[C@@H]2[C@H]([C@@H]([C@H]([C@@H](O2)OC3=CC(=C4C(=O)C[C@H](OC4=C3)C5=CC(=C(C=C5)OC)O)O)O)O)O)O)O)O",
+  "group": "Fruit"
  },
  {
   "name": "Apple",
@@ -25,7 +27,8 @@
    "apple juice"
   ],
   "compound": "quercetin",
-  "smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O"
+  "smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O",
+  "group": "Fruit"
  },
  {
   "name": "Banana",
@@ -33,7 +36,8 @@
    "bananas"
   ],
   "compound": "dopamine",
-  "smiles": "C1=CC(=C(C=C1CCN)O)O"
+  "smiles": "C1=CC(=C(C=C1CCN)O)O",
+  "group": "Fruit"
  },
  {
   "name": "Spinach",
@@ -41,7 +45,8 @@
    "leafy greens"
   ],
   "compound": "lutein",
-  "smiles": "CC1=C(C(C[C@@H](C1)O)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(\\C)/C=C/C=C(\\C)/C=C/[C@H]2C(=C[C@@H](CC2(C)C)O)C)/C)/C"
+  "smiles": "CC1=C(C(C[C@@H](C1)O)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(\\C)/C=C/C=C(\\C)/C=C/[C@H]2C(=C[C@@H](CC2(C)C)O)C)/C)/C",
+  "group": "Vegetable"
  },
  {
   "name": "Kale",
@@ -49,7 +54,8 @@
    "collard greens"
   ],
   "compound": "phylloquinone",
-  "smiles": "CC1=C(C(=O)C2=CC=CC=C2C1=O)C/C=C(\\C)/CCC[C@H](C)CCC[C@H](C)CCCC(C)C"
+  "smiles": "CC1=C(C(=O)C2=CC=CC=C2C1=O)C/C=C(\\C)/CCC[C@H](C)CCC[C@H](C)CCCC(C)C",
+  "group": "Vegetable"
  },
  {
   "name": "Broccoli",
@@ -58,13 +64,15 @@
    "brussels sprouts"
   ],
   "compound": "sulforaphane",
-  "smiles": "CS(=O)CCCCN=C=S"
+  "smiles": "CS(=O)CCCCN=C=S",
+  "group": "Vegetable"
  },
  {
   "name": "Garlic",
   "aliases": [],
   "compound": "allicin",
-  "smiles": "C=CCSS(=O)CC=C"
+  "smiles": "C=CCSS(=O)CC=C",
+  "group": "Vegetable"
  },
  {
   "name": "Ginger",
@@ -72,7 +80,8 @@
    "ginger tea"
   ],
   "compound": "6-gingerol",
-  "smiles": "CCCCC[C@@H](CC(=O)CCC1=CC(=C(C=C1)O)OC)O"
+  "smiles": "CCCCC[C@@H](CC(=O)CCC1=CC(=C(C=C1)O)OC)O",
+  "group": "Herb and spice"
  },
  {
   "name": "Turmeric",
@@ -80,7 +89,8 @@
    "curcumin"
   ],
   "compound": "curcumin",
-  "smiles": "COC1=C(C=CC(=C1)/C=C/C(=O)CC(=O)/C=C/C2=CC(=C(C=C2)O)OC)O"
+  "smiles": "COC1=C(C=CC(=C1)/C=C/C(=O)CC(=O)/C=C/C2=CC(=C(C=C2)O)OC)O",
+  "group": "Herb and spice"
  },
  {
   "name": "Green tea",
@@ -89,7 +99,8 @@
    "black tea"
   ],
   "compound": "epigallocatechin gallate",
-  "smiles": "C1[C@H]([C@H](OC2=CC(=CC(=C21)O)O)C3=CC(=C(C(=C3)O)O)O)OC(=O)C4=CC(=C(C(=C4)O)O)O"
+  "smiles": "C1[C@H]([C@H](OC2=CC(=CC(=C21)O)O)C3=CC(=C(C(=C3)O)O)O)OC(=O)C4=CC(=C(C(=C4)O)O)O",
+  "group": "Drink"
  },
  {
   "name": "Coffee",
@@ -98,7 +109,8 @@
    "caffeine"
   ],
   "compound": "caffeine",
-  "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"
+  "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+  "group": "Drink"
  },
  {
   "name": "Chocolate",
@@ -107,7 +119,8 @@
    "dark chocolate"
   ],
   "compound": "theobromine",
-  "smiles": "CN1C=NC2=C1C(=O)NC(=O)N2C"
+  "smiles": "CN1C=NC2=C1C(=O)NC(=O)N2C",
+  "group": "Pantry"
  },
  {
   "name": "Milk",
@@ -116,7 +129,8 @@
    "skim milk"
   ],
   "compound": "lactose",
-  "smiles": "C([C@@H]1[C@@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](O[C@H]([C@@H]([C@H]2O)O)O)CO)O)O)O)O"
+  "smiles": "C([C@@H]1[C@@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](O[C@H]([C@@H]([C@H]2O)O)O)CO)O)O)O)O",
+  "group": "Drink"
  },
  {
   "name": "Cheese",
@@ -126,7 +140,8 @@
    "parmesan"
   ],
   "compound": "tyramine",
-  "smiles": "C1=CC(=CC=C1CCN)O"
+  "smiles": "C1=CC(=CC=C1CCN)O",
+  "group": "Dairy and protein"
  },
  {
   "name": "Yogurt",
@@ -135,7 +150,8 @@
    "yoghurt"
   ],
   "compound": "lactose",
-  "smiles": "C([C@@H]1[C@@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](O[C@H]([C@@H]([C@H]2O)O)O)CO)O)O)O)O"
+  "smiles": "C([C@@H]1[C@@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](O[C@H]([C@@H]([C@H]2O)O)O)CO)O)O)O)O",
+  "group": "Dairy and protein"
  },
  {
   "name": "Red wine",
@@ -143,7 +159,8 @@
    "wine"
   ],
   "compound": "resveratrol",
-  "smiles": "C1=CC(=CC=C1/C=C/C2=CC(=CC(=C2)O)O)O"
+  "smiles": "C1=CC(=CC=C1/C=C/C2=CC(=CC(=C2)O)O)O",
+  "group": "Drink"
  },
  {
   "name": "Beer",
@@ -152,7 +169,8 @@
    "lager"
   ],
   "compound": "ethanol",
-  "smiles": "CCO"
+  "smiles": "CCO",
+  "group": "Drink"
  },
  {
   "name": "Alcohol",
@@ -162,7 +180,8 @@
    "vodka"
   ],
   "compound": "ethanol",
-  "smiles": "CCO"
+  "smiles": "CCO",
+  "group": "Drink"
  },
  {
   "name": "Soy",
@@ -172,7 +191,8 @@
    "soybeans"
   ],
   "compound": "genistein",
-  "smiles": "C1=CC(=CC=C1C2=COC3=CC(=CC(=C3C2=O)O)O)O"
+  "smiles": "C1=CC(=CC=C1C2=COC3=CC(=CC(=C3C2=O)O)O)O",
+  "group": "Dairy and protein"
  },
  {
   "name": "Cranberry",
@@ -180,7 +200,8 @@
    "cranberry juice"
   ],
   "compound": "proanthocyanidin A2",
-  "smiles": "C1[C@H]([C@H](OC2=C1C(=CC3=C2[C@@H]4[C@H]([C@](O3)(OC5=CC(=CC(=C45)O)O)C6=CC(=C(C=C6)O)O)O)O)C7=CC(=C(C=C7)O)O)O"
+  "smiles": "C1[C@H]([C@H](OC2=C1C(=CC3=C2[C@@H]4[C@H]([C@](O3)(OC5=CC(=CC(=C45)O)O)C6=CC(=C(C=C6)O)O)O)O)C7=CC(=C(C=C7)O)O)O",
+  "group": "Fruit"
  },
  {
   "name": "Tomato",
@@ -189,7 +210,8 @@
    "ketchup"
   ],
   "compound": "lycopene",
-  "smiles": "CC(=CCC/C(=C/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C=C(/CCC=C(C)C)\\C)\\C)\\C)/C)/C)/C)C"
+  "smiles": "CC(=CCC/C(=C/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C=C(/CCC=C(C)C)\\C)\\C)\\C)/C)/C)/C)C",
+  "group": "Fruit"
  },
  {
   "name": "Carrot",
@@ -197,7 +219,8 @@
    "carrots"
   ],
   "compound": "beta-carotene",
-  "smiles": "CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C2=C(CCCC2(C)C)C)\\C)\\C)/C)/C"
+  "smiles": "CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C2=C(CCCC2(C)C)C)\\C)\\C)/C)/C",
+  "group": "Vegetable"
  },
  {
   "name": "Onion",
@@ -205,7 +228,8 @@
    "onions"
   ],
   "compound": "quercetin 3-glucoside",
-  "smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O"
+  "smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O",
+  "group": "Vegetable"
  },
  {
   "name": "Potato",
@@ -213,13 +237,15 @@
    "potatoes"
   ],
   "compound": "solanine",
-  "smiles": "C[C@H]1CC[C@@H]2[C@H]([C@H]3[C@@H](N2C1)C[C@@H]4[C@@]3(CC[C@H]5[C@H]4CC=C6[C@@]5(CC[C@@H](C6)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O[C@H]8[C@@H]([C@H]([C@@H]([C@H](O8)CO)O)O)O)O[C@@H]9[C@@H]([C@@H]([C@H]([C@@H](O9)C)O)O)O)C)C)C"
+  "smiles": "C[C@H]1CC[C@@H]2[C@H]([C@H]3[C@@H](N2C1)C[C@@H]4[C@@]3(CC[C@H]5[C@H]4CC=C6[C@@]5(CC[C@@H](C6)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O[C@H]8[C@@H]([C@H]([C@@H]([C@H](O8)CO)O)O)O)O[C@@H]9[C@@H]([C@@H]([C@H]([C@@H](O9)C)O)O)O)C)C)C",
+  "group": "Vegetable"
  },
  {
   "name": "Honey",
   "aliases": [],
   "compound": "fructose",
-  "smiles": "C1[C@H]([C@H]([C@@H](C(O1)(CO)O)O)O)O"
+  "smiles": "C1[C@H]([C@H]([C@@H](C(O1)(CO)O)O)O)O",
+  "group": "Pantry"
  },
  {
   "name": "Sugar",
@@ -229,7 +255,8 @@
    "sweets"
   ],
   "compound": "sucrose",
-  "smiles": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O"
+  "smiles": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O",
+  "group": "Pantry"
  },
  {
   "name": "Pomegranate",
@@ -237,7 +264,8 @@
    "pomegranate juice"
   ],
   "compound": "ellagic acid",
-  "smiles": "C1=C2C3=C(C(=C1O)O)OC(=O)C4=CC(=C(C(=C43)OC2=O)O)O"
+  "smiles": "C1=C2C3=C(C(=C1O)O)OC(=O)C4=CC(=C(C(=C43)OC2=O)O)O",
+  "group": "Fruit"
  },
  {
   "name": "Blueberry",
@@ -246,7 +274,8 @@
    "berries"
   ],
   "compound": "cyanidin",
-  "smiles": "C1=CC(=C(C=C1C2=[O+]C3=CC(=CC(=C3C=C2O)O)O)O)O"
+  "smiles": "C1=CC(=C(C=C1C2=[O+]C3=CC(=CC(=C3C=C2O)O)O)O)O",
+  "group": "Fruit"
  },
  {
   "name": "Grapes",
@@ -255,7 +284,8 @@
    "raisins"
   ],
   "compound": "resveratrol",
-  "smiles": "C1=CC(=CC=C1/C=C/C2=CC(=CC(=C2)O)O)O"
+  "smiles": "C1=CC(=CC=C1/C=C/C2=CC(=CC(=C2)O)O)O",
+  "group": "Fruit"
  },
  {
   "name": "Licorice",
@@ -263,7 +293,8 @@
    "black licorice"
   ],
   "compound": "glycyrrhizic acid",
-  "smiles": "C[C@]12CC[C@](C[C@H]1C3=CC(=O)[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O[C@@H]6[C@@H]([C@H]([C@@H]([C@H](O6)C(=O)O)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)C(=O)O)O)O)O)C)(C)C(=O)O"
+  "smiles": "C[C@]12CC[C@](C[C@H]1C3=CC(=O)[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O[C@@H]6[C@@H]([C@H]([C@@H]([C@H](O6)C(=O)O)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)C(=O)O)O)O)O)C)(C)C(=O)O",
+  "group": "Herb and spice"
  },
  {
   "name": "St John's wort",
@@ -271,7 +302,8 @@
    "hypericum"
   ],
   "compound": "hypericin",
-  "smiles": "CC1=CC(=O)C2=C(C3=C(C=C(C4=C3C5=C2C1=C6C(=CC(=O)C7=C(C8=C(C=C(C4=C8C5=C67)O)O)O)C)O)O)O"
+  "smiles": "CC1=CC(=O)C2=C(C3=C(C=C(C4=C3C5=C2C1=C6C(=CC(=O)C7=C(C8=C(C=C(C4=C8C5=C67)O)O)O)C)O)O)O",
+  "group": "Herb and spice"
  },
  {
   "name": "Peppermint",
@@ -279,13 +311,15 @@
    "mint"
   ],
   "compound": "menthol",
-  "smiles": "CC1CCC(C(C1)O)C(C)C"
+  "smiles": "CC1CCC(C(C1)O)C(C)C",
+  "group": "Drink"
  },
  {
   "name": "Cinnamon",
   "aliases": [],
   "compound": "cinnamaldehyde",
-  "smiles": "C1=CC=C(C=C1)/C=C/C=O"
+  "smiles": "C1=CC=C(C=C1)/C=C/C=O",
+  "group": "Herb and spice"
  },
  {
   "name": "Black pepper",
@@ -293,7 +327,8 @@
    "pepper"
   ],
   "compound": "piperine",
-  "smiles": "C1CCN(CC1)C(=O)/C=C/C=C/C2=CC3=C(C=C2)OCO3"
+  "smiles": "C1CCN(CC1)C(=O)/C=C/C=C/C2=CC3=C(C=C2)OCO3",
+  "group": "Herb and spice"
  },
  {
   "name": "Chili pepper",
@@ -302,7 +337,8 @@
    "hot peppers"
   ],
   "compound": "capsaicin",
-  "smiles": "CC(C)/C=C/CCCCC(=O)NCC1=CC(=C(C=C1)O)OC"
+  "smiles": "CC(C)/C=C/CCCCC(=O)NCC1=CC(=C(C=C1)O)OC",
+  "group": "Herb and spice"
  },
  {
   "name": "Mushroom",
@@ -310,7 +346,8 @@
    "mushrooms"
   ],
   "compound": "ergosterol",
-  "smiles": "C[C@H](/C=C/[C@H](C)C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3C2=CC=C4[C@@]3(CC[C@@H](C4)O)C)C"
+  "smiles": "C[C@H](/C=C/[C@H](C)C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3C2=CC=C4[C@@]3(CC[C@@H](C4)O)C)C",
+  "group": "Vegetable"
  },
  {
   "name": "Fish",
@@ -320,7 +357,8 @@
    "tuna"
   ],
   "compound": "eicosapentaenoic acid",
-  "smiles": "CC/C=C/C/C=C/C/C=C/C/C=C/C/C=C/CCCC(=O)O"
+  "smiles": "CC/C=C/C/C=C/C/C=C/C/C=C/C/C=C/CCCC(=O)O",
+  "group": "Dairy and protein"
  },
  {
   "name": "Egg",
@@ -328,7 +366,8 @@
    "eggs"
   ],
   "compound": "cholesterol",
-  "smiles": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C"
+  "smiles": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C",
+  "group": "Dairy and protein"
  },
  {
   "name": "Walnuts",
@@ -336,25 +375,29 @@
    "nuts"
   ],
   "compound": "alpha-linolenic acid",
-  "smiles": "CC/C=C\\C/C=C\\C/C=C\\CCCCCCCC(=O)O"
+  "smiles": "CC/C=C\\C/C=C\\C/C=C\\CCCCCCCC(=O)O",
+  "group": "Pantry"
  },
  {
   "name": "Almonds",
   "aliases": [],
   "compound": "alpha-tocopherol",
-  "smiles": "CC1=C(C2=C(CC[C@@](O2)(C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C)C(=C1O)C)C"
+  "smiles": "CC1=C(C2=C(CC[C@@](O2)(C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C)C(=C1O)C)C",
+  "group": "Pantry"
  },
  {
   "name": "Avocado",
   "aliases": [],
   "compound": "oleic acid",
-  "smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)O"
+  "smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)O",
+  "group": "Fruit"
  },
  {
   "name": "Olive oil",
   "aliases": [],
   "compound": "oleuropein",
-  "smiles": "C/C=C/1\\[C@@H](C(=CO[C@H]1O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)C(=O)OC)CC(=O)OCCC3=CC(=C(C=C3)O)O"
+  "smiles": "C/C=C/1\\[C@@H](C(=CO[C@H]1O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)C(=O)OC)CC(=O)OCCC3=CC(=C(C=C3)O)O",
+  "group": "Pantry"
  },
  {
   "name": "Coconut",
@@ -362,7 +405,8 @@
    "coconut oil"
   ],
   "compound": "lauric acid",
-  "smiles": "CCCCCCCCCCCC(=O)O"
+  "smiles": "CCCCCCCCCCCC(=O)O",
+  "group": "Fruit"
  },
  {
   "name": "Chamomile",
@@ -370,19 +414,22 @@
    "chamomile tea"
   ],
   "compound": "apigenin",
-  "smiles": "C1=CC(=CC=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O"
+  "smiles": "C1=CC(=CC=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O",
+  "group": "Drink"
  },
  {
   "name": "Ginseng",
   "aliases": [],
   "compound": "ginsenoside Rg1",
-  "smiles": "CC(=CCC[C@@](C)([C@H]1CC[C@@]2([C@@H]1[C@@H](C[C@H]3[C@]2(C[C@@H]([C@@H]4[C@@]3(CC[C@@H](C4(C)C)O)C)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)C)O)C)O[C@H]6[C@@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)C"
+  "smiles": "CC(=CCC[C@@](C)([C@H]1CC[C@@]2([C@@H]1[C@@H](C[C@H]3[C@]2(C[C@@H]([C@@H]4[C@@]3(CC[C@@H](C4(C)C)O)C)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)C)O)C)O[C@H]6[C@@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)C",
+  "group": "Herb and spice"
  },
  {
   "name": "Vitamin K",
   "aliases": [],
   "compound": "phylloquinone",
-  "smiles": "CC1=C(C(=O)C2=CC=CC=C2C1=O)C/C=C(\\C)/CCC[C@H](C)CCC[C@H](C)CCCC(C)C"
+  "smiles": "CC1=C(C(=O)C2=CC=CC=C2C1=O)C/C=C(\\C)/CCC[C@H](C)CCC[C@H](C)CCCC(C)C",
+  "group": "Supplement"
  },
  {
   "name": "Vitamin C",
@@ -390,37 +437,43 @@
    "ascorbic acid"
   ],
   "compound": "ascorbic acid",
-  "smiles": "C([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O"
+  "smiles": "C([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O",
+  "group": "Supplement"
  },
  {
   "name": "Vitamin D",
   "aliases": [],
   "compound": "cholecalciferol",
-  "smiles": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]\\2[C@@]1(CCC/C2=C\\C=C/3\\C[C@H](CCC3=C)O)C"
+  "smiles": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]\\2[C@@]1(CCC/C2=C\\C=C/3\\C[C@H](CCC3=C)O)C",
+  "group": "Supplement"
  },
  {
   "name": "Vitamin E",
   "aliases": [],
   "compound": "alpha-tocopherol",
-  "smiles": "CC1=C(C2=C(CC[C@@](O2)(C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C)C(=C1O)C)C"
+  "smiles": "CC1=C(C2=C(CC[C@@](O2)(C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C)C(=C1O)C)C",
+  "group": "Supplement"
  },
  {
   "name": "Papaya",
   "aliases": [],
   "compound": "carpaine",
-  "smiles": null
+  "smiles": null,
+  "group": "Fruit"
  },
  {
   "name": "Pineapple",
   "aliases": [],
   "compound": "chlorogenic acid",
-  "smiles": null
+  "smiles": null,
+  "group": "Fruit"
  },
  {
   "name": "Mango",
   "aliases": [],
   "compound": "mangiferin",
-  "smiles": "C1=C2C(=CC(=C1O)O)OC3=C(C2=O)C(=C(C(=C3)O)[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O"
+  "smiles": "C1=C2C(=CC(=C1O)O)OC3=C(C2=O)C(=C(C(=C3)O)[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O",
+  "group": "Fruit"
  },
  {
   "name": "Lemon",
@@ -429,7 +482,8 @@
    "lime"
   ],
   "compound": "limonene",
-  "smiles": "CC1=CCC(CC1)C(=C)C"
+  "smiles": "CC1=CCC(CC1)C(=C)C",
+  "group": "Fruit"
  },
  {
   "name": "Oats",
@@ -437,13 +491,15 @@
    "oatmeal"
   ],
   "compound": "avenanthramide",
-  "smiles": "C1=CC(=C(C=C1/C=C/C(=O)NC2=C(C=C(C=C2)O)C(=O)O)O)O"
+  "smiles": "C1=CC(=C(C=C1/C=C/C(=O)NC2=C(C=C(C=C2)O)C(=O)O)O)O",
+  "group": "Pantry"
  },
  {
   "name": "Rice",
   "aliases": [],
   "compound": "gamma-oryzanol",
-  "smiles": "C[C@H](CCC=C(C)C)[C@H]1CC[C@@]2([C@@]1(CC[C@]34[C@H]2CC[C@@H]5[C@]3(C4)CC[C@@H](C5(C)C)OC(=O)/C=C/C6=CC(=C(C=C6)O)OC)C)C"
+  "smiles": "C[C@H](CCC=C(C)C)[C@H]1CC[C@@]2([C@@]1(CC[C@]34[C@H]2CC[C@@H]5[C@]3(C4)CC[C@@H](C5(C)C)OC(=O)/C=C/C6=CC(=C(C=C6)O)OC)C)C",
+  "group": "Pantry"
  },
  {
   "name": "Sauerkraut",
@@ -453,13 +509,15 @@
    "soy sauce"
   ],
   "compound": "tyramine",
-  "smiles": "C1=CC(=CC=C1CCN)O"
+  "smiles": "C1=CC(=CC=C1CCN)O",
+  "group": "Vegetable"
  },
  {
   "name": "Salt",
   "aliases": [],
   "compound": null,
-  "smiles": null
+  "smiles": null,
+  "group": "Pantry"
  },
  {
   "name": "Calcium",
@@ -467,7 +525,8 @@
    "calcium supplements"
   ],
   "compound": null,
-  "smiles": null
+  "smiles": null,
+  "group": "Supplement"
  },
  {
   "name": "Iron",
@@ -475,13 +534,15 @@
    "iron supplements"
   ],
   "compound": null,
-  "smiles": null
+  "smiles": null,
+  "group": "Supplement"
  },
  {
   "name": "Potassium",
   "aliases": [],
   "compound": null,
-  "smiles": null
+  "smiles": null,
+  "group": "Supplement"
  },
  {
   "name": "Fiber",
@@ -491,7 +552,8 @@
    "high fiber"
   ],
   "compound": null,
-  "smiles": null
+  "smiles": null,
+  "group": "Supplement"
  },
  {
   "name": "Antacids",
@@ -499,6 +561,63 @@
    "milk of magnesia"
   ],
   "compound": null,
-  "smiles": null
+  "smiles": null,
+  "group": "Supplement"
+ },
+ {
+  "name": "A meal",
+  "aliases": [
+   "food",
+   "meal",
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "compound": null,
+  "smiles": null,
+  "group": "General"
+ },
+ {
+  "name": "Magnesium",
+  "aliases": [],
+  "compound": null,
+  "smiles": null,
+  "group": "Supplement"
+ },
+ {
+  "name": "Zinc",
+  "aliases": [],
+  "compound": null,
+  "smiles": null,
+  "group": "Supplement"
+ },
+ {
+  "name": "Salt substitute",
+  "aliases": [
+   "lite salt",
+   "potassium chloride"
+  ],
+  "compound": null,
+  "smiles": null,
+  "group": "Pantry"
+ },
+ {
+  "name": "Ginkgo",
+  "aliases": [
+   "ginkgo biloba"
+  ],
+  "compound": "ginkgolide B",
+  "smiles": null,
+  "group": "Herb and spice"
+ },
+ {
+  "name": "Cola",
+  "aliases": [
+   "soda",
+   "energy drink"
+  ],
+  "compound": "caffeine",
+  "smiles": null,
+  "group": "Drink"
  }
 ]

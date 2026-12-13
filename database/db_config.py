@@ -74,3 +74,8 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
+def like_pattern(q: str) -> str:
+    """Contains-match pattern for ILIKE ... ESCAPE '\\' with the user's % and _ taken literally."""
+    return "%" + q.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"

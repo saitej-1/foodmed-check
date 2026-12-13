@@ -12,7 +12,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from database.db_config import get_db
 import os
-from backend.api import search, predict, explain, admin
+from backend.api import search, predict, explain, admin, check
 from database.seed_real import seed_if_empty
 
 app = FastAPI(
@@ -33,6 +33,7 @@ app.add_middleware(
 # Register routers
 app.include_router(search.router, prefix="/api")
 app.include_router(predict.router, prefix="/api")
+app.include_router(check.router, prefix="/api")
 app.include_router(explain.router, prefix="/api")
 # The admin endpoints have no authentication, so a public demo leaves them off
 if os.getenv("PUBLIC_DEMO") != "1":

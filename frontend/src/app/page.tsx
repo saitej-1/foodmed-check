@@ -1,4 +1,6 @@
 import Checker from "@/components/Checker";
+import LiveDemo from "@/components/LiveDemo";
+import Reveal from "@/components/Reveal";
 import { GithubLogo } from "@phosphor-icons/react/dist/ssr";
 
 export default function Home() {
@@ -20,18 +22,25 @@ export default function Home() {
 
       <main className="wrap">
         <section className="hero">
-          <h1>Does your food clash with your medicine?</h1>
-          <p className="lead">Choose a medicine and a food. We show if they interact, what can happen, and what to do.</p>
+          <div>
+            <h1 aria-label="Does your food clash with your medicine?">
+              {"Does your food clash with your medicine?".split(" ").map((w, i) => (
+                <span key={i} aria-hidden className="word" style={{ "--i": i } as React.CSSProperties}>{w}{" "}</span>
+              ))}
+            </h1>
+            <p className="lead">Choose a medicine and a food. We show if they interact, what can happen, and what to do.</p>
+          </div>
+          <LiveDemo />
         </section>
 
         <Checker />
 
-        <section id="how" className="section" aria-labelledby="how-title">
+        <Reveal><section id="how" className="section" aria-labelledby="how-title">
           <h2 id="how-title">How a result is decided</h2>
           <div className="how">
             <div>
               <h3>Documented pairs come first</h3>
-              <p>If the pair is in our reference list of 31 interactions, you get its severity, the effects and the advice. This check runs in your browser, so it is instant.</p>
+              <p>If the pair is in our reference list of 61 interactions, you get its severity, the effects and the advice. This check runs in your browser, so it is instant.</p>
             </div>
             <div>
               <h3>Anything else gets a hint</h3>
@@ -42,7 +51,7 @@ export default function Home() {
               <p>Your dose, your health conditions and your other medicines all change the answer. Treat every result as a reason to ask, not as a verdict.</p>
             </div>
           </div>
-        </section>
+        </section></Reveal>
       </main>
 
       <footer className="foot">

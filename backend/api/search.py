@@ -6,18 +6,18 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
-from database.db_config import get_db
+from database.db_config import get_db, like_pattern
 
 router = APIRouter(prefix="/search", tags=["search"])
 
 @router.get("/drugs")
-def search_drugs(q: str = Query(..., min_length=1), db: Session = Depends(get_db)):
+def search_drugs(q: str = Query(..., min_length=1, max_length=80), db: Session = Depends(get_db)):
     """Search drugs by name or category with prefix matching."""
-    query = f"%{q}%"
+    query = like_pattern(q)
     results = db.execute(
         text("SELECT id, name, smiles, formula, molecular_weight, description, class_name, drugbank_id "
              "FROM drugs "
-             "WHERE name ILIKE :q OR class_name ILIKE :q "
+             "WHERE name ILIKE :q ESCAPE '\\' OR class_name ILIKE :q ESCAPE '\\' "
              "ORDER BY name ASC LIMIT 10"),
         {"q": query}
     ).fetchall()
@@ -37,14 +37,14 @@ def search_drugs(q: str = Query(..., min_length=1), db: Session = Depends(get_db
     ]
 
 @router.get("/foods")
-def search_foods(q: str = Query(..., min_length=1), db: Session = Depends(get_db)):
+def search_foods(q: str = Query(..., min_length=1, max_length=80), db: Session = Depends(get_db)):
     """Search foods by name or category with prefix matching."""
-    query = f"%{q}%"
+    query = like_pattern(q)
     # Search foods
     results = db.execute(
         text("SELECT id, name, category, description "
              "FROM foods "
-             "WHERE name ILIKE :q OR category ILIKE :q "
+             "WHERE name ILIKE :q ESCAPE '\\' OR category ILIKE :q ESCAPE '\\' "
              "ORDER BY name ASC LIMIT 10"),
         {"q": query}
     ).fetchall()

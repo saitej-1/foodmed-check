@@ -1,0 +1,584 @@
+[
+ {
+  "name": "Acetaminophen",
+  "group": "Pain relief",
+  "aliases": [
+   "Tylenol",
+   "Paracetamol"
+  ]
+ },
+ {
+  "name": "Alendronate",
+  "group": "Bone health",
+  "aliases": [
+   "Fosamax"
+  ]
+ },
+ {
+  "name": "Alprazolam",
+  "group": "Anxiety",
+  "aliases": [
+   "Xanax"
+  ]
+ },
+ {
+  "name": "Amiodarone",
+  "group": "Heart rhythm",
+  "aliases": [
+   "Cordarone",
+   "Pacerone"
+  ]
+ },
+ {
+  "name": "Amlodipine",
+  "group": "Blood pressure",
+  "aliases": [
+   "Norvasc"
+  ]
+ },
+ {
+  "name": "Amoxicillin",
+  "group": "Antibiotic",
+  "aliases": [
+   "Amoxil"
+  ]
+ },
+ {
+  "name": "Aspirin",
+  "group": "Pain and blood thinner",
+  "aliases": [
+   "Ecosprin"
+  ]
+ },
+ {
+  "name": "Atenolol",
+  "group": "Blood pressure",
+  "aliases": [
+   "Tenormin"
+  ]
+ },
+ {
+  "name": "Atorvastatin",
+  "group": "Cholesterol (statin)",
+  "aliases": [
+   "Lipitor"
+  ]
+ },
+ {
+  "name": "Azithromycin",
+  "group": "Antibiotic",
+  "aliases": [
+   "Zithromax"
+  ]
+ },
+ {
+  "name": "Benazepril",
+  "group": "Blood pressure",
+  "aliases": [
+   "Lotensin"
+  ]
+ },
+ {
+  "name": "Buspirone",
+  "group": "Anxiety",
+  "aliases": [
+   "Buspar"
+  ]
+ },
+ {
+  "name": "Captopril",
+  "group": "Blood pressure",
+  "aliases": [
+   "Capoten"
+  ]
+ },
+ {
+  "name": "Carbamazepine",
+  "group": "Seizures",
+  "aliases": [
+   "Tegretol"
+  ]
+ },
+ {
+  "name": "Cetirizine",
+  "group": "Allergy",
+  "aliases": [
+   "Zyrtec"
+  ]
+ },
+ {
+  "name": "Ciprofloxacin",
+  "group": "Antibiotic",
+  "aliases": [
+   "Cipro"
+  ]
+ },
+ {
+  "name": "Clonazepam",
+  "group": "Anxiety and seizures",
+  "aliases": [
+   "Klonopin"
+  ]
+ },
+ {
+  "name": "Clopidogrel",
+  "group": "Blood thinner",
+  "aliases": [
+   "Plavix"
+  ]
+ },
+ {
+  "name": "Codeine",
+  "group": "Opioid painkiller",
+  "aliases": []
+ },
+ {
+  "name": "Cyclosporine",
+  "group": "Transplant",
+  "aliases": [
+   "Sandimmune",
+   "Neoral",
+   "Ciclosporin"
+  ]
+ },
+ {
+  "name": "Dexamethasone",
+  "group": "Steroid",
+  "aliases": [
+   "Decadron"
+  ]
+ },
+ {
+  "name": "Diazepam",
+  "group": "Anxiety and sleep",
+  "aliases": [
+   "Valium"
+  ]
+ },
+ {
+  "name": "Digoxin",
+  "group": "Heart",
+  "aliases": [
+   "Lanoxin"
+  ]
+ },
+ {
+  "name": "Diphenhydramine",
+  "group": "Allergy",
+  "aliases": [
+   "Benadryl"
+  ]
+ },
+ {
+  "name": "Doxycycline",
+  "group": "Antibiotic",
+  "aliases": [
+   "Vibramycin"
+  ]
+ },
+ {
+  "name": "Enalapril",
+  "group": "Blood pressure",
+  "aliases": [
+   "Vasotec"
+  ]
+ },
+ {
+  "name": "Eplerenone",
+  "group": "Diuretic",
+  "aliases": [
+   "Inspra"
+  ]
+ },
+ {
+  "name": "Escitalopram",
+  "group": "Antidepressant",
+  "aliases": [
+   "Lexapro"
+  ]
+ },
+ {
+  "name": "Felodipine",
+  "group": "Blood pressure",
+  "aliases": [
+   "Plendil"
+  ]
+ },
+ {
+  "name": "Ferrous sulfate",
+  "group": "Iron supplement",
+  "aliases": [
+   "Iron tablets",
+   "Iron supplements"
+  ]
+ },
+ {
+  "name": "Fexofenadine",
+  "group": "Allergy",
+  "aliases": [
+   "Allegra"
+  ]
+ },
+ {
+  "name": "Fluoxetine",
+  "group": "Antidepressant",
+  "aliases": [
+   "Prozac"
+  ]
+ },
+ {
+  "name": "Furosemide",
+  "group": "Diuretic",
+  "aliases": [
+   "Lasix"
+  ]
+ },
+ {
+  "name": "Glipizide",
+  "group": "Diabetes",
+  "aliases": [
+   "Glucotrol"
+  ]
+ },
+ {
+  "name": "Glyburide",
+  "group": "Diabetes",
+  "aliases": [
+   "Diabeta"
+  ]
+ },
+ {
+  "name": "Hydrochlorothiazide",
+  "group": "Diuretic",
+  "aliases": [
+   "HCTZ"
+  ]
+ },
+ {
+  "name": "Hydrocodone",
+  "group": "Opioid painkiller",
+  "aliases": [
+   "Vicodin"
+  ]
+ },
+ {
+  "name": "Hydrocortisone",
+  "group": "Steroid",
+  "aliases": [
+   "Cortef"
+  ]
+ },
+ {
+  "name": "Ibandronate",
+  "group": "Bone health",
+  "aliases": [
+   "Boniva"
+  ]
+ },
+ {
+  "name": "Ibuprofen",
+  "group": "Pain relief",
+  "aliases": [
+   "Advil",
+   "Motrin"
+  ]
+ },
+ {
+  "name": "Insulin",
+  "group": "Diabetes",
+  "aliases": []
+ },
+ {
+  "name": "Isocarboxazid",
+  "group": "Antidepressant (MAOI)",
+  "aliases": [
+   "Marplan"
+  ]
+ },
+ {
+  "name": "Isoniazid",
+  "group": "Tuberculosis",
+  "aliases": [
+   "INH"
+  ]
+ },
+ {
+  "name": "Itraconazole",
+  "group": "Antifungal",
+  "aliases": [
+   "Sporanox"
+  ]
+ },
+ {
+  "name": "Ketoconazole",
+  "group": "Antifungal",
+  "aliases": [
+   "Nizoral"
+  ]
+ },
+ {
+  "name": "Levodopa",
+  "group": "Parkinson's",
+  "aliases": [
+   "Sinemet",
+   "Carbidopa-levodopa"
+  ]
+ },
+ {
+  "name": "Levofloxacin",
+  "group": "Antibiotic",
+  "aliases": [
+   "Levaquin"
+  ]
+ },
+ {
+  "name": "Levothyroxine",
+  "group": "Thyroid",
+  "aliases": [
+   "Synthroid",
+   "Levoxyl"
+  ]
+ },
+ {
+  "name": "Lisinopril",
+  "group": "Blood pressure",
+  "aliases": [
+   "Zestril",
+   "Prinivil"
+  ]
+ },
+ {
+  "name": "Lithium",
+  "group": "Mood stabiliser",
+  "aliases": [
+   "Lithobid"
+  ]
+ },
+ {
+  "name": "Loratadine",
+  "group": "Allergy",
+  "aliases": [
+   "Claritin"
+  ]
+ },
+ {
+  "name": "Lorazepam",
+  "group": "Anxiety and sleep",
+  "aliases": [
+   "Ativan"
+  ]
+ },
+ {
+  "name": "Losartan",
+  "group": "Blood pressure",
+  "aliases": [
+   "Cozaar"
+  ]
+ },
+ {
+  "name": "Lovastatin",
+  "group": "Cholesterol (statin)",
+  "aliases": [
+   "Mevacor"
+  ]
+ },
+ {
+  "name": "Metformin",
+  "group": "Diabetes",
+  "aliases": [
+   "Glucophage"
+  ]
+ },
+ {
+  "name": "Methotrexate",
+  "group": "Arthritis and cancer",
+  "aliases": [
+   "Trexall"
+  ]
+ },
+ {
+  "name": "Metoprolol",
+  "group": "Blood pressure",
+  "aliases": [
+   "Lopressor"
+  ]
+ },
+ {
+  "name": "Metronidazole",
+  "group": "Antibiotic",
+  "aliases": [
+   "Flagyl"
+  ]
+ },
+ {
+  "name": "Minocycline",
+  "group": "Antibiotic",
+  "aliases": [
+   "Minocin"
+  ]
+ },
+ {
+  "name": "Morphine",
+  "group": "Opioid painkiller",
+  "aliases": []
+ },
+ {
+  "name": "Moxifloxacin",
+  "group": "Antibiotic",
+  "aliases": [
+   "Avelox"
+  ]
+ },
+ {
+  "name": "Naproxen",
+  "group": "Pain relief",
+  "aliases": [
+   "Aleve"
+  ]
+ },
+ {
+  "name": "Nitrofurantoin",
+  "group": "Antibiotic",
+  "aliases": [
+   "Macrobid",
+   "Macrodantin"
+  ]
+ },
+ {
+  "name": "Omeprazole",
+  "group": "Acid reflux",
+  "aliases": [
+   "Prilosec"
+  ]
+ },
+ {
+  "name": "Oxycodone",
+  "group": "Opioid painkiller",
+  "aliases": [
+   "Oxycontin"
+  ]
+ },
+ {
+  "name": "Phenelzine",
+  "group": "Antidepressant (MAOI)",
+  "aliases": [
+   "Nardil"
+  ]
+ },
+ {
+  "name": "Prednisolone",
+  "group": "Steroid",
+  "aliases": []
+ },
+ {
+  "name": "Prednisone",
+  "group": "Steroid",
+  "aliases": []
+ },
+ {
+  "name": "Ramipril",
+  "group": "Blood pressure",
+  "aliases": [
+   "Altace"
+  ]
+ },
+ {
+  "name": "Risedronate",
+  "group": "Bone health",
+  "aliases": [
+   "Actonel"
+  ]
+ },
+ {
+  "name": "Rosuvastatin",
+  "group": "Cholesterol (statin)",
+  "aliases": [
+   "Crestor"
+  ]
+ },
+ {
+  "name": "Selegiline",
+  "group": "Parkinson's (MAOI)",
+  "aliases": [
+   "Eldepryl"
+  ]
+ },
+ {
+  "name": "Sertraline",
+  "group": "Antidepressant",
+  "aliases": [
+   "Zoloft"
+  ]
+ },
+ {
+  "name": "Sildenafil",
+  "group": "Erectile dysfunction",
+  "aliases": [
+   "Viagra"
+  ]
+ },
+ {
+  "name": "Simvastatin",
+  "group": "Cholesterol (statin)",
+  "aliases": [
+   "Zocor"
+  ]
+ },
+ {
+  "name": "Spironolactone",
+  "group": "Diuretic",
+  "aliases": [
+   "Aldactone"
+  ]
+ },
+ {
+  "name": "Tadalafil",
+  "group": "Erectile dysfunction",
+  "aliases": [
+   "Cialis"
+  ]
+ },
+ {
+  "name": "Tetracycline",
+  "group": "Antibiotic",
+  "aliases": []
+ },
+ {
+  "name": "Theophylline",
+  "group": "Asthma",
+  "aliases": [
+   "Theo-24",
+   "Uniphyl"
+  ]
+ },
+ {
+  "name": "Tramadol",
+  "group": "Opioid painkiller",
+  "aliases": [
+   "Ultram"
+  ]
+ },
+ {
+  "name": "Tranylcypromine",
+  "group": "Antidepressant (MAOI)",
+  "aliases": [
+   "Parnate"
+  ]
+ },
+ {
+  "name": "Vitamin D3",
+  "group": "Supplement",
+  "aliases": [
+   "Cholecalciferol",
+   "Vitamin D"
+  ]
+ },
+ {
+  "name": "Warfarin",
+  "group": "Blood thinner",
+  "aliases": [
+   "Coumadin",
+   "Jantoven"
+  ]
+ }
+]
