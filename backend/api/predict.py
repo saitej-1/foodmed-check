@@ -5,6 +5,7 @@ import sys
 import os
 import joblib
 import json
+import re
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -20,12 +21,28 @@ router = APIRouter(prefix="/predict", tags=["prediction"])
 # Hand-curated drug-food interactions with severity (the only source of real severity labels)
 _CURATED = json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "curated_interactions.json").read_text())
 
+# Common foods with a representative compound (real PubChem SMILES), so "grapefruit" resolves to a structure
+_FOODS = json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "common_foods.json").read_text())
+
+def common_food(name):
+    n = (name or "").lower().strip()
+    for r in _FOODS:
+        if n == r["name"].lower() or n in (a.lower() for a in r["aliases"]):
+            return r
+    return None
+
+def _same(a, b):
+    # whole-word match, so "tea" does not match "steak"
+    return a == b or re.search(rf"\b{re.escape(a)}\b", b) is not None or re.search(rf"\b{re.escape(b)}\b", a) is not None
+
 def curated_match(drug, food):
     d, f = (drug or "").lower().strip(), (food or "").lower().strip()
     if not d or not f:
         return None
+    cf = common_food(f)
+    names = {f} | ({cf["name"].lower(), *[a.lower() for a in cf["aliases"]]} if cf else set())
     for r in _CURATED:
-        if any(x in d or d in x for x in r["drugs"]) and any(x in f or f in x for x in r["food"]):
+        if any(_same(x, d) for x in r["drugs"]) and any(_same(x, n) for x in r["food"] for n in names):
             return r
     return None
 
@@ -68,8 +85,8 @@ def predict_interaction(
         # DB lookup with wildcards
         query = f"%{drug_name}%"
         res = db.execute(
-            text("SELECT smiles, name FROM drugs WHERE name ILIKE :q LIMIT 1"),
-            {"q": query}
+            text("SELECT smiles, name FROM drugs WHERE name ILIKE :q ORDER BY (lower(name) = lower(:e)) DESC, length(name) LIMIT 1"),
+            {"q": query, "e": drug_name.strip()}
         ).fetchone()
         if res:
             resolved_drug_smiles = res[0]
@@ -83,20 +100,20 @@ def predict_interaction(
     resolved_food_smiles = food_smiles
     
     if not resolved_food_smiles and food_name:
-        # DB lookup for food compound with wildcards
-        query = f"%{food_name}%"
-        res = db.execute(
-            text("SELECT fc.smiles, f.name "
-                 "FROM foods f JOIN food_compounds fc ON f.id = fc.food_id "
-                 "WHERE f.name ILIKE :q LIMIT 1"),
-            {"q": query}
-        ).fetchone()
-        if res:
-            resolved_food_smiles = res[0]
-            resolved_food_name = res[1]
+        cf = common_food(food_name)
+        if cf and cf["smiles"]:
+            resolved_food_smiles = cf["smiles"]
+            resolved_food_name = cf["name"]
         else:
-            # PubChem query fallback
-            resolved_food_smiles = get_smiles_from_pubchem(food_name)
+            res = db.execute(
+                text("SELECT fc.smiles, f.name FROM foods f JOIN food_compounds fc ON f.id = fc.food_id "
+                     "WHERE lower(f.name) = lower(:q) LIMIT 1"),
+                {"q": food_name.strip()}
+            ).fetchone()
+            if res:
+                resolved_food_smiles, resolved_food_name = res[0], res[1]
+            else:
+                resolved_food_smiles = get_smiles_from_pubchem(food_name)
 
     hit = curated_match(drug_name, food_name)
     if hit:
@@ -109,13 +126,15 @@ def predict_interaction(
             "food": {"name": resolved_food_name, "smiles": resolved_food_smiles},
             "prediction": {"class_id": sev, "label": meta[1], "severity": meta[0], "badge": meta[2], "confidence": 1.0,
                            "probabilities": probs, "mode": "Curated interaction database"},
-            "clinical": {"mechanism": hit["mechanism"], "recommendation": "; ".join(hit["recommendations"])},
+            "clinical": {"mechanism": hit["mechanism"], "recommendation": "; ".join(hit["recommendations"]), "effects": hit["effects"], "recommendations": hit["recommendations"]},
         }
 
     if not resolved_drug_smiles or not resolved_food_smiles:
         raise HTTPException(
             status_code=400, 
-            detail=f"Could not resolve SMILES for pair: Drug ({resolved_drug_name}), Food ({resolved_food_name}). Please check names or provide raw SMILES."
+            detail=("We could not find a chemical structure for "
+                    + (resolved_food_name if not resolved_food_smiles else resolved_drug_name)
+                    + ". Try a more common name or the main ingredient.")
         )
 
     # Validate chemical correctness
