@@ -17,6 +17,18 @@ from pipeline.feature_extractor import DFIFeatureExtractor, validate_smiles, get
 
 router = APIRouter(prefix="/predict", tags=["prediction"])
 
+# Hand-curated drug-food interactions with severity (the only source of real severity labels)
+_CURATED = json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "curated_interactions.json").read_text())
+
+def curated_match(drug, food):
+    d, f = (drug or "").lower().strip(), (food or "").lower().strip()
+    if not d or not f:
+        return None
+    for r in _CURATED:
+        if any(x in d or d in x for x in r["drugs"]) and any(x in f or f in x for x in r["food"]):
+            return r
+    return None
+
 # Helper function to check if models exist
 def get_ml_models():
     model_path = MODELS_DIR / "xgboost_model.pkl"
@@ -86,6 +98,20 @@ def predict_interaction(
             # PubChem query fallback
             resolved_food_smiles = get_smiles_from_pubchem(food_name)
 
+    hit = curated_match(drug_name, food_name)
+    if hit:
+        sev = 0 if hit["severity"] == "HIGH" else 2
+        probs = {"Negative DFI": 0.0, "Positive DFI": 0.0, "Non-significant DFI": 0.0}
+        probs[["Negative DFI", "Positive DFI", "Non-significant DFI"][sev]] = 1.0
+        meta = {0: ("severe", "Negative DFI", "Severe Danger 🔴"), 2: ("moderate", "Non-significant DFI", "Moderate Caution 🟡")}[sev]
+        return {
+            "drug": {"name": resolved_drug_name, "smiles": resolved_drug_smiles},
+            "food": {"name": resolved_food_name, "smiles": resolved_food_smiles},
+            "prediction": {"class_id": sev, "label": meta[1], "severity": meta[0], "badge": meta[2], "confidence": 1.0,
+                           "probabilities": probs, "mode": "Curated interaction database"},
+            "clinical": {"mechanism": hit["mechanism"], "recommendation": "; ".join(hit["recommendations"])},
+        }
+
     if not resolved_drug_smiles or not resolved_food_smiles:
         raise HTTPException(
             status_code=400, 
@@ -133,15 +159,15 @@ def predict_interaction(
             selected_features = selector.transform(raw_df)
             
             # Predict
-            pred_class = int(model.predict(selected_features)[0])
             probabilities = model.predict_proba(selected_features)[0]
-            confidence = float(probabilities[pred_class])
-            
-            # Probability breakdown map
+            # The model is binary: 0 = never co-mentioned in the literature, 1 = co-mentioned
+            # (text-mined, no severity). Map onto the UI's classes: safe=1, moderate=2.
+            pred_class = 2 if probabilities[1] >= 0.5 else 1
+            confidence = float(max(probabilities))
             prob_map = {
-                "Negative DFI": float(probabilities[0]),
-                "Positive DFI": float(probabilities[1]),
-                "Non-significant DFI": float(probabilities[2])
+                "Negative DFI": 0.0,
+                "Positive DFI": float(probabilities[0]),
+                "Non-significant DFI": float(probabilities[1])
             }
             mode = "Machine Learning (XGBoost)"
         except Exception as e:
@@ -173,15 +199,15 @@ def predict_interaction(
     # 5. Map class back to metadata
     classes_meta = {
         0: {"severity": "severe", "label": "Negative DFI", "badge": "Severe Danger 🔴"},
-        1: {"severity": "safe", "label": "Positive DFI", "badge": "Safe Interaction 🟢"},
+        1: {"severity": "safe", "label": "Positive DFI", "badge": "No Known Interaction 🟢"},
         2: {"severity": "moderate", "label": "Non-significant DFI", "badge": "Moderate Caution 🟡"}
     }
     
     meta = classes_meta[pred_class]
     
     # 6. Retrieve recommendations
-    mechanism = db_interaction["mechanism"] if db_interaction else "No specific molecular pathway warning documented in DailyMed labels. Safety profile calculated from model descriptors."
-    recommendation = db_interaction["recommendation"] if db_interaction else "Safe to consume under normal dietary guidelines. Consult your healthcare provider for personalized advice."
+    mechanism = db_interaction["mechanism"] if db_interaction else "No curated interaction on file. The model only estimates whether this pair is discussed together in the literature (about 64% accurate); it is not evidence that the pair is safe."
+    recommendation = db_interaction["recommendation"] if db_interaction else "Not medical advice. Ask a pharmacist or doctor before combining a medicine with a food or supplement."
     
     # 7. Record in history
     try:

@@ -1,0 +1,6 @@
+frontend
+datasets
+venv
+.git
+.env
+__pycache__

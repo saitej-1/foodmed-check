@@ -11,6 +11,9 @@ env_path = Path(__file__).resolve().parent.parent / '.env'
 load_dotenv(dotenv_path=env_path)
 
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://localhost:5432/dfi_db")
+# Render and some hosts hand out postgres://, which SQLAlchemy 2 rejects
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
 
 # Parse DATABASE_URL for raw connection params to create database if missing
 def create_db_if_not_exists():
@@ -54,10 +57,11 @@ def create_db_if_not_exists():
 create_db_if_not_exists()
 
 # Initialize SQLAlchemy
+# SQLAlchemy 2.1 defaults plain postgresql:// to psycopg3, but we ship psycopg2
 engine = create_engine(
-    DATABASE_URL, 
-    pool_size=10, 
-    max_overflow=20,
+    DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1), 
+    pool_size=3,
+    max_overflow=2,
     pool_pre_ping=True
 )
 

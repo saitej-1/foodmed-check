@@ -4,11 +4,21 @@ A full-stack platform that predicts whether a drug and a food compound are likel
 
 > **Research and educational project.** This is not a medical device and is not medical advice.
 
-## Project status
+## Project status and results
 
-The pipeline is implemented end to end: database seeding, feature extraction, feature selection, model training, a REST API and a web interface.
+Structures are now real. Drug and food names from the FooDrugs text-mined data are resolved to PubChem structures (`scripts/lookup_pubchem.py`), and the model is trained on them (`scripts/train_real.py`).
 
-One part is not finished. `database/seed.py` currently runs in offline mode (`IS_OFFLINE = True`), which assigns placeholder structures to compounds in place of real PubChem structures. A model trained in this mode exercises the whole pipeline, but its scores do not reflect real chemistry. Before reporting results, switch to live PubChem lookups, re-seed the database and retrain.
+| Held-out test set (2,400 pairs) | |
+| --- | --- |
+| Accuracy | 64.3% |
+| Weighted F1 | 0.642 |
+| ROC-AUC | 0.693 |
+
+**What the model predicts.** FooDrugs has no severity labels: every record is a text-mined co-mention of a food and a drug. So the model is binary: *co-mentioned in the literature* (6,000 pairs, 844 foods, 1,605 drugs resolved on PubChem) versus *random pairs never co-mentioned* (6,000). It is a weak structural signal (AUC 0.69), not a safety classifier, and the interface says so. Earlier versions reported 82% accuracy; that was measured on placeholder structures and was meaningless.
+
+**Where severity comes from.** Only a small hand-curated database of 31 well-known interactions (`data/curated_interactions.json`, e.g. warfarin with leafy greens, statins with grapefruit) carries severity, mechanism and advice. It is checked first; the model is the fallback.
+
+The feature selector is fit on the training split only. The live demo runs without the admin endpoints (`PUBLIC_DEMO=1`).
 
 ## Architecture
 
@@ -33,7 +43,7 @@ FooDrugs SQL dump ──► database/parse_zenodo.py ──► database/seed.py 
 
 **Feature selection.** `pipeline/feature_selector.py` reduces the feature set in four stages: variance threshold, Pearson correlation filter, LASSO, then recursive feature elimination with cross-validation.
 
-**Model.** `pipeline/model_trainer.py` trains a 3-class XGBoost classifier (severe interaction, moderate interaction, no known interaction) with class weighting and 5-fold stratified cross-validation. Pairs with no known interaction are sampled at random from unlabelled drug and food pairs.
+**Model.** `pipeline/model_trainer.py` trains an XGBoost classifier (see Project status for what it predicts and its scores). Negative pairs are sampled at random from resolved drug and food pairs never co-mentioned.
 
 **Explainability.** `pipeline/shap_analyzer.py` and the `/api/explain` endpoint compute SHAP values to show which features drove a prediction.
 

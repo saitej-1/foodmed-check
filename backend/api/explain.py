@@ -137,8 +137,8 @@ def explain_prediction(
         
         # Transform
         x_selected = selector.transform(raw_df)
-        pred_class = int(model.predict(x_selected)[0])
         probabilities = model.predict_proba(x_selected)[0]
+        pred_class = 2 if probabilities[1] >= 0.5 else 1  # binary model -> UI classes (see predict.py)
         
         # 3. Create a background dataset on-the-fly for SHAP
         # Query 15 random pairs from database
@@ -188,7 +188,7 @@ def explain_prediction(
         return {
             "shap_available": True,
             "predicted_class": pred_class,
-            "predicted_label": exp["predicted_label"],
+            "predicted_label": "Non-significant DFI" if pred_class == 2 else "Positive DFI",
             "confidence": exp["confidence"],
             "base_value": exp["base_value"],
             "features": enhanced_features,

@@ -1,0 +1,10 @@
+{
+  "n_pairs": 12000,
+  "n_train": 9600,
+  "n_test": 2400,
+  "n_foods": 844,
+  "n_drugs": 1605,
+  "test_accuracy": 0.6425,
+  "test_f1_weighted": 0.6424006668519033,
+  "test_roc_auc": 0.6934451388888889
+}

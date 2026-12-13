@@ -28,3 +28,7 @@ datasets/pubchem_cache.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Trained model files ship with the repo so the API can serve predictions
+!models/*.pkl
+!models/*.json

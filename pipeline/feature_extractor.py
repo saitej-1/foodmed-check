@@ -53,10 +53,7 @@ import json
 from pathlib import Path
 
 def get_smiles_from_pubchem(name: str) -> str | None:
-    """
-    Retrieve canonical SMILES offline via local cache or deterministic fallback.
-    NO external API calls are made.
-    """
+    """Retrieve canonical SMILES: local cache, a few ions, then a live PubChem lookup."""
     name_clean = name.strip()
     
     # 1. Try to load from local cache
@@ -82,12 +79,17 @@ def get_smiles_from_pubchem(name: str) -> str | None:
     if name_clean.lower() == "sodium chloride":
         return "[Na+].[Cl-]"
 
-    # 3. Deterministic pseudo-SMILES offline fallback generator
-    name_hash = zlib.crc32(name_clean.encode('utf-8')) & 0xffffffff
-    smiles_chars = "C1=CC=CC=C1"
-    extra_groups = ["CCOC", "CCCO", "O", "N", "COOC", "C(=O)O", "CCN", "CN"]
-    group = extra_groups[name_hash % len(extra_groups)]
-    return f"{smiles_chars}{group}"
+    # 3. Real structure from PubChem; None if it does not resolve (never invent a structure)
+    try:
+        import requests, urllib.parse
+        r = requests.get("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/%s/property/CanonicalSMILES/JSON"
+                         % urllib.parse.quote(name_clean, safe=""), timeout=8)
+        if r.status_code == 200:
+            p = r.json()["PropertyTable"]["Properties"][0]
+            return next((v for k, v in p.items() if "smiles" in k.lower()), None)
+    except Exception:
+        pass
+    return None
 
 
 def validate_smiles(smiles: str) -> bool:

@@ -11,7 +11,9 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from database.db_config import get_db
+import os
 from backend.api import search, predict, explain, admin
+from database.seed_real import seed_if_empty
 
 app = FastAPI(
     title="AI Drug-Food Interaction Prediction Platform API",
@@ -32,7 +34,13 @@ app.add_middleware(
 app.include_router(search.router, prefix="/api")
 app.include_router(predict.router, prefix="/api")
 app.include_router(explain.router, prefix="/api")
-app.include_router(admin.router, prefix="/api")
+# The admin endpoints have no authentication, so a public demo leaves them off
+if os.getenv("PUBLIC_DEMO") != "1":
+    app.include_router(admin.router, prefix="/api")
+
+@app.on_event("startup")
+def _seed():
+    seed_if_empty()
 
 @app.get("/")
 def read_root():
